@@ -20,3 +20,5 @@ void measure_offsets();
 // Custom autonomous functions
 void leftSide();
 void rightSide();
+void leftSideSELF();
+void rightSideSELF();

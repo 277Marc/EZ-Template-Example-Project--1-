@@ -379,73 +379,161 @@ void measure_offsets() {
 
 // Left side starting position
 void leftSide() {
-  // Align with the loading area
+  // Score 7 on right side goal
   Aligner.set(true);
-  pros::delay(100);
-  chassis.pid_drive_set(4_in, 127, true); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_turn_set(-46_deg, 40); // 127 is 100% speed
-  chassis.pid_drive_set(38_in, 80, true); // 127 is 100% speed
-  FrontRollers.move(127);      // Max power
-  PivotRoller.move(-127);      // Max power reverse
-  BackRollers.move(127);      // Max power reverse
-  chassis.pid_wait();
-  chassis.pid_turn_set(119_deg, 80); // 127 is 100% speed
-  chassis.pid_drive_set(50_in, 100, true); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_turn_set(35_deg, 40); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_drive_set(34_in, 127, true); // 127 is
-  chassis.pid_wait();     
-  chassis.pid_drive_set(-30_in, 127, true); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_turn_set(95_deg, 80); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_drive_set(33.5_in, 127, true); // 127 is 100% speed // Was 34.5
-  chassis.pid_wait();
-  chassis.pid_turn_set(0_deg, 80); 
-  chassis.pid_wait();
+  pros::delay(10);
+  chassis.pid_drive_set(4_in, DRIVE_SPEED); 
+  chassis.pid_turn_set(-44.5_deg, TURN_SPEED); 
+  FrontRollers.move(127);   
+  PivotRoller.move(-127);     
+  BackRollers.move(127);     
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(35_in, 55); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(119_deg, TURN_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(38_in, DRIVE_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(37_deg, TURN_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(32_in, 45); 
+  chassis.pid_wait_quick_chain();     
+  chassis.pid_drive_set(-22_in, DRIVE_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(95_deg, TURN_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(27.5_in, DRIVE_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(0_deg, TURN_SPEED); 
+  chassis.pid_wait_quick_chain();
   PivotRoller.move(127); 
   FrontRollers.move(127);  
   BackRollers.move(-127);    
-  chassis.pid_drive_set(8.25_in, 127, true); // 127 is 100% speed
-  chassis.pid_wait();
+  chassis.pid_drive_set(8_in, DRIVE_SPEED); 
+  chassis.pid_wait_quick_chain();
   TopRoller.move(127);        
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 }
 
 void rightSide() {
-  // Align with the loading area
+  // Score 7 on left side goal
   Aligner.set(true);
+  pros::delay(10);
+  chassis.pid_drive_set(4_in, DRIVE_SPEED); 
+  chassis.pid_turn_set(45.5_deg, TURN_SPEED); 
+  FrontRollers.move(127);     
+  PivotRoller.move(-127);     
+  BackRollers.move(127);      
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(38_in, 45); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(-119_deg, TURN_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(40_in, DRIVE_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(-36_deg, TURN_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(28_in, 50); 
+  chassis.pid_wait_quick_chain();     
+  chassis.pid_drive_set(-15_in, DRIVE_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(-95_deg, TURN_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(22.5_in, DRIVE_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(0_deg, TURN_SPEED); 
+  chassis.pid_wait_quick_chain();
+  PivotRoller.move(127); 
+  FrontRollers.move(127);  
+  BackRollers.move(-127);    
+  chassis.pid_drive_set(9.5_in, DRIVE_SPEED); 
+  chassis.pid_wait_quick_chain();
+  TopRoller.move(127);        
+  chassis.pid_wait_quick_chain();
+}
+
+void leftSideSELF() {
+  //Unleashes top roller + Drive forward and intake blocks
+  Aligner.set(true);
+  pros::delay(10);
+  FrontRollers.move(127);
+  PivotRoller.move(-127);
+  BackRollers.move(127);
+  chassis.pid_drive_set(20_in, DRIVE_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(-17_deg, TURN_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(22_in, 40);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(-16_in, DRIVE_SPEED);
+
+  // Turn and align with the goal
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(80_deg, TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(-27.25_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+  BackRollers.move(-127);
+  PivotRoller.move(127);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(0_deg, TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(11_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+  TopRoller.move(127);
+  chassis.pid_wait_quick_chain();
+}
+
+void rightSideSELF() {
+  //Unleashes top roller + Drive forward and intake blocks
+  Aligner.set(true);
+  pros::delay(20);
+  Aligner.set(false);
+  pros::delay(10);
+  FrontRollers.move(127);
+  PivotRoller.move(-127);
+  BackRollers.move(127);
+  chassis.pid_drive_set(20_in, DRIVE_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(18.5_deg, TURN_SPEED); 
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(23.5_in, 40);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(-5_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(-45_deg, TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(11_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+  BackRollers.move(0);
+  PivotRoller.move(0);
+  FrontRollers.move(0);
+  chassis.pid_drive_set(-40_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(180_deg, TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+  Loader.set(true);
   pros::delay(100);
-  chassis.pid_drive_set(4_in, 127, true); // 127 is 100% speed
+  chassis.pid_drive_set(52_in, DRIVE_SPEED);
+  FrontRollers.move(127);
+  PivotRoller.move(-127);
+  BackRollers.move(127);
   chassis.pid_wait();
-  chassis.pid_turn_set(46_deg, 127); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_drive_set(38_in, 80, true); // 127 is 100% speed
-  FrontRollers.move(200);
-  PivotRoller.move(-200);
-  BackRollers.move(-200);
-  chassis.pid_wait();
-  chassis.pid_turn_set(-119_deg, 80); // 127 is 100% speed
-  chassis.pid_drive_set(50_in, 127, true); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_turn_set(-38_deg, 80); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_drive_set(30_in, 127, true); // 127 is
-  chassis.pid_wait();
-  chassis.pid_drive_set(-30_in, 127, true); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_turn_set(-90_deg, 127); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_drive_set(34.5_in, 127, true); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_turn_set(0_deg, 127); // 127 is 100% speed
-  chassis.pid_wait();
-  chassis.pid_drive_set(20_in, 127, true); // 127 is 100% speed
-  chassis.pid_wait();
-  FrontRollers.move(200);
-  PivotRoller.move(200);
-  BackRollers.move(-200);
-  chassis.pid_wait();
+  chassis.pid_drive_set(-7_in, DRIVE_SPEED); 
+  Loader.set(false);
+  pros::delay(10);
+  Aligner.set(true);
+  pros::delay(10);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(0_deg, TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+
+
+  chassis.pid_drive_set(12_in, DRIVE_SPEED);
+  FrontRollers.move(127);
+  PivotRoller.move(127);
+  BackRollers.move(-127);
+  chassis.pid_wait_quick_chain();
+  TopRoller.move(127);
+  chassis.pid_wait_quick_chain();
 }
